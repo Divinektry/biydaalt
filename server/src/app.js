@@ -10,7 +10,7 @@ import productRoutes from './routes/products.js';
 
 const app = express();
 app.disable('x-powered-by');
-app.use(helmet());
+app.use(helmet({contentSecurityPolicy:{directives:{imgSrc:["'self'",'data:','https:']}}}));
 app.use(cors({ origin: env.clientOrigin, credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
